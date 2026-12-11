@@ -257,8 +257,9 @@ def mlp_sweep(sweep_values: List[float], X_train: np.ndarray, y_train: np.ndarra
         val_pred = model.predict(X_val)
 
         # Calculate MSE
-        train_mse = np.mean((y_train - train_pred) ** 2)
-        val_mse = np.mean((y_val - val_pred) ** 2)
+        train_mse = np.mean((y_train.reshape(-1, 1) - train_pred) ** 2)
+
+        val_mse = np.mean((y_val.reshape(-1, 1) - val_pred) ** 2)
 
         train_losses.append(train_mse)
         val_losses.append(val_mse)
